@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="顾杰壬 · 新媒体运营 / 内容运营 / 产品运营作品集。集美大学诚毅学院，全平台运营经验，扫码观看剪辑作品。">
+<meta name="keywords" content="顾杰壬,新媒体运营,内容运营,产品运营,作品集,简历,短视频剪辑,海报设计">
+<title>顾杰壬 · Portfolio</title>
+<style>
+/* ==========================================
+   Minimal Premium — Reset & Variables
+   ========================================== */
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --text: #171717;
+  --text-secondary: #525252;
+  --text-tertiary: #a3a3a3;
+  --border: #e5e5e5;
+  --border-light: #f0f0f0;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font: 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', -apple-system, sans-serif;
+  --max: 1040px;
+  --gap: 24px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 15px; }
+body {
+  font-family: var(--font); background: var(--bg); color: var(--text);
+  line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* Nav */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250,250,250,0.85); backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+.nav.scrolled { border-bottom-color: var(--border); }
+.nav-inner { max-width: var(--max); margin: 0 auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.nav-logo { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; }
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 6px; list-style: none; align-items: center; }
+.nav-links a { padding: 7px 16px; border-radius: 100px; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); transition: all 0.2s; }
+.nav-links a:hover { color: var(--text); background: var(--border-light); }
+.nav-cta { background: var(--text) !important; color: #fff !important; font-weight: 600 !important; padding: 8px 20px !important; }
+.nav-cta:hover { background: #333 !important; }
+.nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; background: none; border: none; }
+.nav-toggle span { width: 20px; height: 1.5px; background: var(--text); border-radius: 1px; transition: 0.2s; }
+
+/* Hero */
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 28px 80px; position: relative; }
+.hero-inner { max-width: var(--max); margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.hero-eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+.hero-title { font-size: clamp(2.6rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 20px; }
+.hero-title em { font-style: normal; color: var(--accent); }
+.hero-subtitle { font-size: 1.15rem; color: var(--text-secondary); font-weight: 400; margin-bottom: 12px; line-height: 1.7; }
+.hero-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.hero-tag { padding: 6px 16px; border-radius: 100px; font-size: 0.82rem; font-weight: 500; border: 1px solid var(--border); color: var(--text-secondary); transition: all 0.2s; }
+.hero-tag:hover { border-color: var(--text); color: var(--text); }
+.hero-actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: 100px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: none; font-family: inherit; transition: all 0.2s; }
+.btn-primary { background: var(--text); color: #fff; }
+.btn-primary:hover { background: #333; transform: translateY(-1px); }
+.btn-secondary { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+.btn-secondary:hover { border-color: var(--text); }
+.hero-visual { display: flex; justify-content: center; }
+.hero-card { background: var(--surface); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); width: 100%; max-width: 320px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06); }
+.hero-card-img { width: 100%; height: 280px; object-fit: cover; display: block; background: #e5e5e5; }
+.hero-card-body { padding: 20px 22px; }
+.hero-card-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+.hero-card-body .role { font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+.hero-card-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; padding: 16px 22px; border-top: 1px solid var(--border-light); }
+.hero-stat-num { font-size: 1.2rem; font-weight: 700; color: var(--text); }
+.hero-stat-label { font-size: 0.7rem; color: var(--text-tertiary); margin-top: 2px; }
+
+/* Sections */
+.section { padding: 100px 28px; }
+.section-bg { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.container { max-width: var(--max); margin: 0 auto; width: 100%; }
+.section-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 16px; }
+.section-title { font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px; }
+.section-desc { font-size: 1rem; color: var(--text-secondary); max-width: 520px; line-height: 1.7; }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 380px 1fr; gap: 64px; align-items: start; margin-top: 48px; }
+.about-photo { width: 100%; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+.about-photo img { width: 100%; display: block; }
+.about-info-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.about-info-card { background: var(--bg); padding: 14px 18px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); }
+.about-info-card .l { font-size: 0.7rem; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+.about-info-card .v { font-size: 0.9rem; font-weight: 600; }
+.about-text h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; }
+.about-text p { color: var(--text-secondary); margin-bottom: 16px; font-size: 0.95rem; line-height: 1.75; }
+.about-highlights { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+.about-highlight { display: flex; gap: 14px; align-items: flex-start; }
+.about-highlight .h-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.about-highlight .h-text strong { display: block; font-size: 0.9rem; font-weight: 600; }
+.about-highlight .h-text span { font-size: 0.8rem; color: var(--text-tertiary); }
+
+/* Skills */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: 48px; }
+.skill-card { background: var(--surface); border-radius: var(--radius); padding: 32px 28px; border: 1px solid var(--border); transition: all 0.3s; }
+.skill-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.06); }
+.skill-card .s-icon { font-size: 1.6rem; margin-bottom: 16px; }
+.skill-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+.skill-card p { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 18px; line-height: 1.6; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-tag { padding: 4px 10px; font-size: 0.78rem; font-weight: 500; background: var(--bg); border-radius: 100px; color: var(--text-secondary); }
+
+/* ── Portfolio Blocks ── */
+.pf-block { margin-top: 64px; }
+.pf-block:first-child { margin-top: 40px; }
+.pf-block-header { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+.pf-block-num { font-size: 2rem; font-weight: 800; color: var(--border); letter-spacing: -0.03em; line-height: 1; flex-shrink: 0; }
+.pf-block-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
+.pf-block-sub { font-size: 0.88rem; color: var(--text-secondary); }
+
+/* Split cards (social media) */
+.pf-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.pf-split-card { background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); transition: all 0.3s; }
+.pf-split-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+.pf-split-thumb { height: 200px; overflow: hidden; background: #e5e5e5; }
+.pf-split-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.pf-split-card:hover .pf-split-thumb img { transform: scale(1.03); }
+.pf-split-body { padding: 22px; }
+.pf-tag { display: inline-block; padding: 3px 10px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); background: var(--accent-soft); border-radius: 100px; margin-bottom: 10px; }
+.pf-split-body h4 { font-size: 1.02rem; font-weight: 700; margin-bottom: 8px; }
+.pf-split-body p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 12px; }
+.pf-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.pf-list li { font-size: 0.83rem; color: var(--text-secondary); padding-left: 18px; position: relative; line-height: 1.5; }
+.pf-list li::before { content: ''; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--text-tertiary); }
+
+/* Poster viewer */
+.pf-poster-wrap { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; }
+.pf-poster-viewer { background: #e5e5e5; }
+.pf-poster-info { padding: 16px 20px; font-size: 0.85rem; color: var(--text-secondary); }
+
+/* Video cards */
+.pf-video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.pf-video-card { background: var(--surface); border-radius: var(--radius); padding: 32px; border: 1px solid var(--border); display: flex; gap: 28px; align-items: flex-start; transition: all 0.3s; }
+.pf-video-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+.pf-video-qr { flex-shrink: 0; text-align: center; }
+.pf-video-qr img { width: 140px; height: 140px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); }
+.pf-video-qr-label { font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); margin-top: 8px; }
+.pf-video-info h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; margin-top: 2px; }
+.pf-video-info p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; }
+
+/* Timeline */
+.timeline { position: relative; max-width: 680px; margin: 48px auto 0; }
+.timeline::before { content: ''; position: absolute; left: 24px; top: 0; bottom: 0; width: 1px; background: var(--border); }
+.timeline-item { position: relative; padding-left: 60px; padding-bottom: 48px; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot { position: absolute; left: 16px; top: 6px; width: 17px; height: 17px; border-radius: 50%; background: var(--text); border: 4px solid var(--bg); }
+.timeline-date { font-size: 0.82rem; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+.timeline-item h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+.timeline-org { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 12px; }
+.timeline-details { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.timeline-details li { font-size: 0.9rem; color: var(--text-secondary); padding-left: 18px; position: relative; line-height: 1.6; }
+.timeline-details li::before { content: ''; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--text-tertiary); }
+.timeline-metric { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; background: var(--accent-soft); border-radius: 100px; font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-top: 12px; }
+
+/* Awards */
+.awards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: 48px; }
+.award-card { background: var(--surface); border-radius: var(--radius); padding: 28px; border: 1px solid var(--border); text-align: center; transition: all 0.3s; }
+.award-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.05); transform: translateY(-3px); }
+.award-card .a-icon { font-size: 2.2rem; margin-bottom: 14px; }
+.award-card h3 { font-size: 0.98rem; font-weight: 700; line-height: 1.4; }
+.award-card p { font-size: 0.8rem; color: var(--text-tertiary); margin-top: 4px; }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 48px; align-items: start; }
+.contact-info h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
+.contact-info > p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 28px; line-height: 1.7; }
+.contact-methods { display: flex; flex-direction: column; gap: 12px; }
+.contact-method { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: var(--surface); border-radius: var(--radius-sm); border: 1px solid var(--border); transition: all 0.2s; }
+.contact-method:hover { border-color: var(--text-tertiary); }
+.contact-method .cm-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; border: 1px solid var(--border-light); }
+.contact-method .cm-info strong { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 1px; }
+.contact-method .cm-info span { font-size: 0.84rem; color: var(--text-tertiary); }
+.contact-form-wrap { background: var(--surface); border-radius: var(--radius); padding: 36px; border: 1px solid var(--border); position: relative; }
+.contact-form-wrap h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+.contact-form-wrap > p { font-size: 0.82rem; color: var(--text-tertiary); margin-bottom: 24px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-row .form-group { margin-bottom: 16px; }
+.form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+.form-group input, .form-group select, .form-group textarea { padding: 12px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 0.88rem; font-family: var(--font); color: var(--text); background: var(--bg); outline: none; transition: border-color 0.2s; resize: vertical; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--text); background: var(--surface); }
+.form-group textarea { min-height: 120px; }
+.form-submit { width: 100%; padding: 14px; background: var(--text); color: #fff; font-weight: 600; font-size: 0.9rem; border: none; border-radius: 100px; cursor: pointer; font-family: inherit; transition: all 0.2s; margin-top: 4px; }
+.form-submit:hover { background: #333; }
+.form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+.form-success { display: none; text-align: center; padding: 30px; }
+.form-success.show { display: block; }
+.form-success .s-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.form-success h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+.form-success p { font-size: 0.85rem; color: var(--text-secondary); }
+.form-error { color: #dc2626; font-size: 0.8rem; margin-top: 8px; display: none; }
+.form-error.show { display: block; }
+
+/* Footer */
+.footer { padding: 32px 28px; text-align: center; border-top: 1px solid var(--border); }
+.footer-inner { max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.footer p { font-size: 0.82rem; color: var(--text-tertiary); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 0.82rem; color: var(--text-tertiary); transition: color 0.2s; }
+.footer-links a:hover { color: var(--text); }
+
+/* Back to top */
+.back-top { position: fixed; bottom: 28px; right: 28px; width: 42px; height: 42px; border-radius: 50%; background: var(--text); color: #fff; border: none; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(16px); pointer-events: none; transition: all 0.3s; z-index: 99; }
+.back-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.back-top:hover { background: #333; }
+
+/* Reveal animation */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 860px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  .hero-visual { order: -1; }
+  .hero-tags, .hero-actions { justify-content: center; }
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  .about-photo { max-width: 280px; margin: 0 auto; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .pf-split { grid-template-columns: 1fr; }
+  .pf-video-grid { grid-template-columns: 1fr; }
+  .pf-video-card { flex-direction: column; align-items: center; text-align: center; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .awards-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { position: fixed; top: 60px; left: 0; right: 0; background: rgba(250,250,250,0.95); backdrop-filter: blur(16px); flex-direction: column; padding: 16px; border-bottom: 1px solid var(--border); gap: 2px; transform: translateY(-100%); opacity: 0; pointer-events: none; transition: all 0.3s; }
+  .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .nav-toggle { display: flex; }
+  .footer-inner { flex-direction: column; gap: 10px; }
+}
+@media (max-width: 520px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .awards-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .pf-poster-viewer iframe { height: 360px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">G<span>.</span>Ren</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">关于</a></li>
+      <li><a href="#portfolio">作品</a></li>
+      <li><a href="#experience">经历</a></li>
+      <li><a href="#contact" class="nav-cta">联系</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-eyebrow">开放求职中 · 新媒体 / 内容运营 / 产品运营</p>
+      <h1 class="hero-title">你好，我是<em>顾杰壬</em></h1>
+      <p class="hero-subtitle">集美大学诚毅学院应届毕业生。<br>全平台新媒体运营经验，擅长数据驱动的内容策略与 AI 工具赋能。</p>
+      <div class="hero-tags">
+        <span class="hero-tag">新媒体运营</span>
+        <span class="hero-tag">内容运营</span>
+        <span class="hero-tag">产品运营</span>
+        <span class="hero-tag">短视频创作</span>
+        <span class="hero-tag">AI 工具</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">联系我</a>
+        <a href="#portfolio" class="btn btn-secondary">查看作品集</a>
+        <a href="简历.pdf" class="btn btn-secondary" download>下载简历 PDF</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <img class="hero-card-img" src="images/photo-id.jpg" alt="顾杰壬" onerror="this.style.display='none'">
+        <div class="hero-card-body"><h3>顾杰壬</h3><p class="role">新媒体运营 / 内容运营</p></div>
+        <div class="hero-card-stats">
+          <div><div class="hero-stat-num">1200+</div><div class="hero-stat-label">单届大赛作品</div></div>
+          <div><div class="hero-stat-num">3</div><div class="hero-stat-label">平台运营</div></div>
+          <div><div class="hero-stat-num">37</div><div class="hero-stat-label">社团中脱颖而出</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section section-bg" id="about">
+  <div class="container">
+    <p class="section-label reveal">About</p>
+    <h2 class="section-title reveal">关于我</h2>
+    <p class="section-desc reveal">从数据中洞察，在创作中表达。一个用内容连接用户的新媒体人。</p>
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-photo"><img src="images/photo-main.jpg" alt="顾杰壬" onerror="this.src='images/photo-id.jpg'"></div>
+        <div class="about-info-cards">
+          <div class="about-info-card"><div class="l">姓名 / 年龄</div><div class="v">顾杰壬 · 21岁</div></div>
+          <div class="about-info-card"><div class="l">民族 / 籍贯</div><div class="v">汉族 · 江苏苏州</div></div>
+          <div class="about-info-card"><div class="l">学历</div><div class="v">本科</div></div>
+          <div class="about-info-card"><div class="l">院校</div><div class="v">集美大学诚毅学院</div></div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <h3>从校园新媒体到职业新媒体人</h3>
+        <p>我是一名充满热情的新媒体运营者。在校期间主导运营学院官方生涯规划社团的新媒体矩阵（公众号、抖音、小红书），围绕"规划职场，掌舵人生"主题持续产出优质内容，搭建学生与就业资源之间的信息桥梁。</p>
+        <p>我相信，优秀的内容不只是文字和画面——而是对用户的深度理解、对数据的敏锐洞察，以及持续迭代的耐心。</p>
+        <div class="about-highlights">
+          <div class="about-highlight"><div class="h-icon">🏆</div><div class="h-text"><strong>全国大学生广告艺术大赛</strong><span>省级优秀奖（短视频广告剪辑）</span></div></div>
+          <div class="about-highlight"><div class="h-icon">📊</div><div class="h-text"><strong>37 个社团中脱颖而出</strong><span>代表社团参与全院星级评比</span></div></div>
+          <div class="about-highlight"><div class="h-icon">🎯</div><div class="h-text"><strong>多平台内容运营</strong><span>公众号 · 抖音 · 小红书 全流程策划与执行</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="section" id="skills">
+  <div class="container">
+    <p class="section-label reveal">Skills</p>
+    <h2 class="section-title reveal">专业能力</h2>
+    <p class="section-desc reveal">持续学习，保持对新技术和新工具的敏锐度。</p>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="s-icon">🤖</div><h3>AI 工具应用</h3><p>熟练运用多种 AI 工具提升内容创作全链路效率。</p>
+        <div class="skill-tags"><span class="skill-tag">ChatGPT</span><span class="skill-tag">DeepSeek</span><span class="skill-tag">Kimi</span><span class="skill-tag">豆包</span><span class="skill-tag">Tabbit</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="s-icon">📝</div><h3>内容运营</h3><p>全平台内容策划与执行，擅长文案撰写与热点追踪。</p>
+        <div class="skill-tags"><span class="skill-tag">公众号运营</span><span class="skill-tag">内容策划</span><span class="skill-tag">文案撰写</span><span class="skill-tag">活动宣传</span><span class="skill-tag">热点追踪</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="s-icon">🎨</div><h3>设计与剪辑</h3><p>独立完成海报设计、短视频制作及视觉排版。</p>
+        <div class="skill-tags"><span class="skill-tag">秀米</span><span class="skill-tag">Canva可画</span><span class="skill-tag">醒图</span><span class="skill-tag">剪映</span><span class="skill-tag">135编辑器</span><span class="skill-tag">Pixso</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- Portfolio — 4 Sections -->
+<section class="section section-bg" id="portfolio">
+  <div class="container">
+    <p class="section-label reveal">Portfolio</p>
+    <h2 class="section-title reveal">作品集</h2>
+    <p class="section-desc reveal">四个板块，覆盖新媒体运营、设计、剪辑的全流程能力。</p>
+
+    <!-- 01：新媒体账号运营 -->
+    <div class="pf-block reveal" id="pf-social">
+      <div class="pf-block-header">
+        <span class="pf-block-num">01</span>
+        <div>
+          <h3 class="pf-block-title">新媒体账号运营</h3>
+          <p class="pf-block-sub">从部门官方公众号到个人 IP 矩阵，全平台内容策划与执行</p>
+        </div>
+      </div>
+      <div class="pf-split">
+        <div class="pf-split-card">
+          <div class="pf-split-thumb">
+            <img src="images/portfolio_14.png" alt="微信公众号运营" onerror="this.style.padding='60px 40px'; this.style.background='linear-gradient(135deg,#eff6ff,#dbeafe)'">
+          </div>
+          <div class="pf-split-body">
+            <span class="pf-tag">部门官方号</span>
+            <h4>微信公众号 · 「路灯」生涯规划社</h4>
+            <p>学院就业指导办公室下属核心社团的官方公众号。围绕"规划职场，掌舵人生"主题，持续产出职业规划资讯与活动报道。作为第十八届、第十九届职业生涯规划大赛宣传主力渠道，单届大赛收到参赛作品 <strong>1200+ 份</strong>。社团从全院 37 个社团中脱颖而出参与星级评比。</p>
+            <ul class="pf-list">
+              <li>内容方向：职业规划资讯、大赛报道、活动宣发</li>
+              <li>运营成果：单届大赛 1200+ 投稿，社团晋级全院星级评比</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pf-split-card">
+          <div class="pf-split-thumb">
+            <img src="images/portfolio_6.jpeg" alt="抖音小红书运营" onerror="this.style.padding='60px 40px'; this.style.background='linear-gradient(135deg,#fdf2f8,#fce7f3)'">
+          </div>
+          <div class="pf-split-body">
+            <span class="pf-tag">个人 IP 矩阵</span>
+            <h4>抖音 / 小红书 · 矩阵运营</h4>
+            <p>同一 IP 账号在抖音和小红书双平台矩阵运营。抖音侧侧重短视频内容，紧跟校园热点与职场话题获取流量；小红书侧侧重图文排版与标签策略，精准触达目标学生群体。两个平台形成互补，扩大 IP 在年轻用户中的影响力。</p>
+            <ul class="pf-list">
+              <li>抖音：热点追踪 + 创意短视频（活动花絮 / 干货 / 街访）</li>
+              <li>小红书：图文内容 + 精准标签策略，搭建就业资源信息桥梁</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02：海报设计 -->
+    <div class="pf-block reveal" id="pf-poster">
+      <div class="pf-block-header">
+        <span class="pf-block-num">02</span>
+        <div>
+          <h3 class="pf-block-title">海报设计</h3>
+          <p class="pf-block-sub">为校园活动设计系列宣传海报，使用 Canva / 醒图 / Pixso 等工具</p>
+        </div>
+      </div>
+      <div class="pf-poster-wrap">
+        <div class="pf-poster-viewer">
+          <iframe src="海报设计.pdf#toolbar=0&navpanes=0" width="100%" height="620" style="border: none; display: block;" title="海报设计作品集"></iframe>
+        </div>
+        <div class="pf-poster-info">
+          <p>📂 以上为海报设计作品集 PDF，可直接滚动浏览全部海报。也支持<a href="海报设计.pdf" download style="color: var(--accent); text-decoration: underline;">下载 PDF</a> 查看高清原图。</p>
+          <p style="font-size:0.8rem; color:var(--text-tertiary); margin-top:4px;">设计工具：Canva可画 / 醒图 / Pixso</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03：剪辑作品 -->
+    <div class="pf-block reveal" id="pf-video">
+      <div class="pf-block-header">
+        <span class="pf-block-num">03</span>
+        <div>
+          <h3 class="pf-block-title">剪辑作品</h3>
+          <p class="pf-block-sub">短视频广告与切片带货，扫描二维码即可观看完整作品</p>
+        </div>
+      </div>
+      <div class="pf-video-grid">
+        <!-- 广告剪辑 -->
+        <div class="pf-video-card">
+          <div class="pf-video-qr">
+            <img src="images/qrcode-ads.jpg" alt="广告剪辑作品二维码">
+            <div class="pf-video-qr-label">📱 扫码观看</div>
+          </div>
+          <div class="pf-video-info">
+            <span class="pf-tag">广告剪辑</span>
+            <h4>全国大学生广告艺术大赛 · 省级优秀奖</h4>
+            <p>独立完成短视频广告的创意策划、素材拍摄与后期剪辑。根据品牌调性设计视频叙事节奏，运用剪映实现专业级剪辑效果，从众多参赛作品中脱颖而出，荣获<strong>省级优秀奖</strong>。</p>
+          </div>
+        </div>
+        <!-- 切片剪辑 -->
+        <div class="pf-video-card">
+          <div class="pf-video-qr">
+            <img src="images/qrcode-clips.jpg" alt="切片剪辑作品二维码">
+            <div class="pf-video-qr-label">📱 扫码观看</div>
+          </div>
+          <div class="pf-video-info">
+            <span class="pf-tag">切片带货</span>
+            <h4>短视频切片带货</h4>
+            <p>通过已授权的 IP 达人视频素材进行二次创作与精准切片，以内容引流驱动电商转化。筛选高转化潜力素材，精准识别「黄金 3 秒」吸引点，通过节奏控制、字幕强化和 CTA 引导实现带货佣金收益。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="section" id="experience">
+  <div class="container">
+    <p class="section-label reveal">Experience</p>
+    <h2 class="section-title reveal">实践经历</h2>
+    <p class="section-desc reveal">在实践中成长，用结果证明能力。</p>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">在校期间</div>
+        <h3>新媒体运营负责人</h3>
+        <p class="timeline-org">集美大学诚毅学院 ·「路灯」生涯规划社</p>
+        <ul class="timeline-details">
+          <li>主导社团微信公众号、抖音、小红书全矩阵内容运营，制定月度内容日历与选题策略</li>
+          <li>第十八届、第十九届大学生职业生涯规划大赛全程宣传推广，单届大赛收到参赛作品 <strong>1200+ 份</strong></li>
+          <li>策划并推广生涯体验周活动，有效提升社团在校内影响力</li>
+          <li>社团从全院 <strong>37 个社团</strong>中脱颖而出，参与星级社团评比</li>
+        </ul>
+        <span class="timeline-metric">📈 覆盖 3 个平台 · 触达数千名学生</span>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">竞赛经历</div>
+        <h3>全国大学生广告艺术大赛</h3>
+        <p class="timeline-org">短视频广告剪辑赛道</p>
+        <ul class="timeline-details">
+          <li>独立完成短视频广告的创意策划、素材拍摄与后期剪辑</li>
+          <li>在众多参赛作品中脱颖而出，荣获 <strong>省级优秀奖</strong></li>
+        </ul>
+        <span class="timeline-metric">🏆 省级优秀奖</span>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">实践项目</div>
+        <h3>短视频切片带货</h3>
+        <p class="timeline-org">个人商业实践</p>
+        <ul class="timeline-details">
+          <li>通过已授权的 IP 达人视频进行二次创作与切片引流</li>
+          <li>以精准的剪辑节奏和内容选取，有效驱动带货转化与佣金收益</li>
+        </ul>
+        <span class="timeline-metric">💰 实现商业变现</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Awards -->
+<section class="section section-bg" id="awards">
+  <div class="container">
+    <p class="section-label reveal">Achievements</p>
+    <h2 class="section-title reveal">荣誉与成果</h2>
+    <div class="awards-grid">
+      <div class="award-card reveal"><div class="a-icon">🏆</div><h3>全国大学生广告艺术大赛<br>省级优秀奖</h3><p>短视频广告剪辑赛道</p></div>
+      <div class="award-card reveal"><div class="a-icon">📊</div><h3>单届大赛 1200+ 作品</h3><p>职业生涯规划大赛宣传推广</p></div>
+      <div class="award-card reveal"><div class="a-icon">⭐</div><h3>全院 37 强社团</h3><p>带领社团参与星级评比</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact">
+  <div class="container">
+    <p class="section-label reveal">Contact</p>
+    <h2 class="section-title reveal">联系我</h2>
+    <p class="section-desc reveal">期待与优秀的团队相遇。欢迎 HR、业务负责人或同行随时联系。</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>联系方式</h3>
+        <p>无论您是想邀请面试、洽谈合作还是同行交流，都欢迎通过以下方式联系。看到消息后我会第一时间回复。</p>
+        <div class="contact-methods">
+          <div class="contact-method"><div class="cm-icon">📧</div><div class="cm-info"><strong>电子邮箱</strong><span>1160013754@qq.com</span></div></div>
+          <div class="contact-method"><div class="cm-icon">📱</div><div class="cm-info"><strong>手机号码</strong><span>17625591921</span></div></div>
+          <div class="contact-method"><div class="cm-icon">💬</div><div class="cm-info"><strong>微信</strong><span>Gkedi777</span></div></div>
+          <div class="contact-method"><div class="cm-icon">📍</div><div class="cm-info"><strong>所在城市</strong><span>江苏苏州 / 福建厦门</span></div></div>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal" id="contactFormWrap">
+        <h3>给我留言</h3>
+        <p>留下您的信息，我会尽快回复。</p>
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group"><label for="name">您的姓名 *</label><input type="text" id="name" name="name" placeholder="请输入您的姓名" required></div>
+            <div class="form-group"><label for="company">公司 / 组织</label><input type="text" id="company" name="company" placeholder="请输入您的公司名称"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="email">电子邮箱 *</label><input type="email" id="email" name="email" placeholder="请输入您的邮箱" required></div>
+            <div class="form-group"><label for="phone">手机号码</label><input type="tel" id="phone" name="phone" placeholder="请输入您的手机号码"></div>
+          </div>
+          <div class="form-group">
+            <label for="purpose">联系目的</label>
+            <select id="purpose" name="purpose">
+              <option value="">请选择联系目的</option>
+              <option value="面试邀请">面试邀请</option>
+              <option value="猎头推荐">猎头 / 人才推荐</option>
+              <option value="项目合作">项目合作</option>
+              <option value="同行交流">同行交流</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="message">留言内容 *</label><textarea id="message" name="message" placeholder="请描述您的来意..." required></textarea></div>
+          <button type="submit" class="form-submit" id="submitBtn">发送留言</button>
+          <div class="form-error" id="formError"></div>
+        </form>
+        <div class="form-success" id="formSuccess"><div class="s-icon">✅</div><h3>留言已发送！</h3><p>感谢您的留言，我会尽快通过邮箱或微信回复您。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <p>&copy; 2026 顾杰壬 · 个人作品集</p>
+    <div class="footer-links">
+      <a href="#home">首页</a><a href="#portfolio">作品集</a><a href="#contact">联系</a><a href="简历.pdf" download>下载简历</a>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+<script>
+const nav = document.getElementById('nav');
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+const backTop = document.getElementById('backTop');
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 10);
+  backTop.classList.toggle('visible', y > 500);
+});
+
+// Mobile menu
+navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// Back to top
+backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ── Contact Form — Formspree ───────────
+const FORMSPREE_ID = 'xvzeqvdv';
+const contactForm = document.getElementById('contactForm');
+const formSuccess = document.getElementById('formSuccess');
+const formError = document.getElementById('formError');
+const submitBtn = document.getElementById('submitBtn');
+
+contactForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  formError.classList.remove('show');
+  formError.textContent = '';
+
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if (!name || !email || !message) {
+    formError.textContent = '请填写所有必填字段（姓名、邮箱、留言内容）。';
+    formError.classList.add('show');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    formError.textContent = '请输入有效的电子邮箱地址。';
+    formError.classList.add('show');
+    return;
+  }
+
+  const data = {
+    name, email,
+    company: document.getElementById('company').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    purpose: document.getElementById('purpose').value,
+    message
+  };
+
+  submitBtn.textContent = '发送中...';
+  submitBtn.disabled = true;
+
+  try {
+    const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (res.ok) {
+      contactForm.style.display = 'none';
+      formSuccess.classList.add('show');
+    } else {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error || '发送失败，请稍后再试。');
+    }
+  } catch (err) {
+    formError.textContent = err.message || '网络错误，请稍后重试或直接通过邮箱/微信联系我。';
+    formError.classList.add('show');
+  }
+  submitBtn.textContent = '发送留言';
+  submitBtn.disabled = false;
+});
+
+// ── Scroll Reveal ──────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+console.log('🚀 顾杰壬 · Portfolio 已就绪');
+console.log('📧 1160013754@qq.com | 17625591921 | Gkedi777');
+</script>
+</body>
+</html>
